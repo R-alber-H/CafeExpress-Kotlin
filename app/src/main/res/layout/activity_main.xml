@@ -6,7 +6,7 @@
   android:id="@+id/main"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="#070707"
+  android:background="#000000"
   android:padding="24dp"
   tools:context=".MainActivity">
 
