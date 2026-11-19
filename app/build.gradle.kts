@@ -53,4 +53,6 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore-ktx")
 
     implementation("org.maplibre.gl:android-sdk-opengl:13.6.1")
+
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 }
