@@ -17,7 +17,6 @@
     android:background="#FFFFFF"
     android:padding="10dp">
 
-    <!-- Imagen del producto -->
     <ImageView
       android:id="@+id/imgProducto"
       android:layout_width="match_parent"
@@ -26,7 +25,6 @@
       android:scaleType="centerCrop"
       android:src="@drawable/cafe1" />
 
-    <!-- Nombre del producto -->
     <TextView
       android:id="@+id/txtNombreProducto"
       android:layout_width="match_parent"
@@ -39,7 +37,6 @@
       android:textSize="14sp"
       android:textStyle="bold" />
 
-    <!-- Precio del producto -->
     <TextView
       android:id="@+id/txtPrecioProducto"
       android:layout_width="match_parent"
@@ -50,7 +47,6 @@
       android:textSize="13sp"
       android:textStyle="bold" />
 
-    <!-- Botón de comprar (MaterialButton) -->
     <com.google.android.material.button.MaterialButton
       android:id="@+id/btnComprar"
       android:layout_width="match_parent"

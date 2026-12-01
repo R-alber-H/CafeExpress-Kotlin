@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:id="@+id/mainCatalogo"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#FAF4EF"
+  android:paddingTop="24dp"
+  tools:context=".ui.CatalogoActivity">
+
+  <com.google.android.material.appbar.MaterialToolbar
+    android:id="@+id/topToolbarCatalogo"
+    android:layout_width="0dp"
+    android:layout_height="60dp"
+    android:background="@android:color/transparent"
+    app:contentInsetEnd="0dp"
+    app:contentInsetStart="0dp"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:paddingHorizontal="16dp">
+
+      <ImageView
+        android:id="@+id/btnRegresarCatalogo"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Regresar"
+        android:padding="5dp"
+        android:src="@drawable/ic_previus"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+      <TextView
+        android:id="@+id/tvTituloCatalogo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#333333"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Cafés" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </com.google.android.material.appbar.MaterialToolbar>
+
+  <androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/rvProductosCatalogo"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:clipToPadding="false"
+    android:paddingTop="8dp"
+    android:paddingBottom="24dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/topToolbarCatalogo"
+    tools:listitem="@layout/item_catalogo_producto" />
+
+  <ProgressBar
+    android:id="@+id/progressCatalogo"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:indeterminateTint="#FF6B00"
+    android:visibility="gone"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/topToolbarCatalogo"
+    tools:visibility="visible" />
+
+  <TextView
+    android:id="@+id/txtEstadoCatalogo"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="24dp"
+    android:gravity="center"
+    android:textColor="#666666"
+    android:textSize="14sp"
+    android:visibility="gone"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/topToolbarCatalogo"
+    tools:text="No hay productos disponibles en esta categoría." />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

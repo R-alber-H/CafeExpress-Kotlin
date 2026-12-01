@@ -8,15 +8,12 @@ import android.widget.Button
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.ButtonBarLayout
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.cafeexpress.R
 import com.example.cafeexpress.adapter.ProductoAdapter
 import com.example.cafeexpress.model.DatosProductos
-import com.example.cafeexpress.model.Producto
+import com.google.android.material.button.MaterialButton
 
 class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,11 +25,33 @@ class HomeActivity : AppCompatActivity() {
         val sharedPreferences = getSharedPreferences("CredencialesApp", Context.MODE_PRIVATE)
         val userIsLogged = sharedPreferences.getBoolean("is_logged", false)
 
+        val btnCategoriaCafes = findViewById<MaterialButton>(R.id.btnCategoriaCafes)
+        val btnCategoriaSnacks = findViewById<MaterialButton>(R.id.btnCategoriaSnacks)
+        val btnCategoriaPostres = findViewById<MaterialButton>(R.id.btnCategoriaPostres)
+
         configurarRecyclerViewProductos()
-        is_logged((userIsLogged))
+        is_logged(userIsLogged)
 
         logonav.setOnClickListener {
             val intent = Intent(this, UbicacionActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnCategoriaCafes.setOnClickListener {
+            val intent = Intent(this, CatalogoActivity::class.java)
+            intent.putExtra(CatalogoActivity.EXTRA_CATEGORIA, "cafes")
+            startActivity(intent)
+        }
+
+        btnCategoriaSnacks.setOnClickListener {
+            val intent = Intent(this, CatalogoActivity::class.java)
+            intent.putExtra(CatalogoActivity.EXTRA_CATEGORIA, "snacks")
+            startActivity(intent)
+        }
+
+        btnCategoriaPostres.setOnClickListener {
+            val intent = Intent(this, CatalogoActivity::class.java)
+            intent.putExtra(CatalogoActivity.EXTRA_CATEGORIA, "postres")
             startActivity(intent)
         }
     }
@@ -66,18 +85,16 @@ class HomeActivity : AppCompatActivity() {
 
         // 3. Asignamos el adaptador
         recycler.adapter = ProductoAdapter(listaDeProductos)
-
-
     }
 
-    private fun is_logged(userIsLogged : Boolean){
+    private fun is_logged(userIsLogged: Boolean) {
         val btnIniciarSesion = findViewById<Button>(R.id.btnIniciarSesion)
         val icPerfil = findViewById<ImageView>(R.id.btnPerfil)
 
-        if(userIsLogged){
+        if (userIsLogged) {
             btnIniciarSesion.visibility = View.GONE
             icPerfil.visibility = View.VISIBLE
-        }else{
+        } else {
             btnIniciarSesion.visibility = View.VISIBLE
             icPerfil.visibility = View.GONE
         }
