@@ -25,9 +25,12 @@ class CatalogoActivity : AppCompatActivity() {
 
         val db = FirebaseFirestore.getInstance()
 
-        // 1. Leer categoría del Intent y normalizarla para Firestore (minúsculas, sin tilde)
-        val categoriaRaw = intent.getStringExtra(EXTRA_CATEGORIA).orEmpty()
-        val categoriaFirestore = obtenerCategoriaFirestore(categoriaRaw)
+        // 1. Leer categoría del Intent
+        val categoriaFirestore = intent.getStringExtra(EXTRA_CATEGORIA)
+            .orEmpty()
+            .trim()
+            .lowercase(Locale.ROOT)
+            .ifEmpty { "cafes" }
 
         // 2. Vincular vistas como val dentro de onCreate
         val rvProductosCatalogo = findViewById<RecyclerView>(R.id.rvProductosCatalogo)
@@ -36,10 +39,8 @@ class CatalogoActivity : AppCompatActivity() {
         val tvTituloCatalogo = findViewById<TextView>(R.id.tvTituloCatalogo)
         val btnRegresarCatalogo = findViewById<ImageView>(R.id.btnRegresarCatalogo)
 
-        // 3. Asignar título visible en el toolbar
         tvTituloCatalogo.text = obtenerTituloCategoria(categoriaFirestore)
 
-        // 4. Botón regresar
         btnRegresarCatalogo.setOnClickListener {
             finish()
         }
@@ -98,15 +99,6 @@ class CatalogoActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
-    }
-
-    private fun obtenerCategoriaFirestore(raw: String): String {
-        return when (raw.trim().lowercase(Locale.ROOT)) {
-            "cafe", "cafes", "café", "cafés" -> "cafes"
-            "snack", "snacks" -> "snacks"
-            "postre", "postres" -> "postres"
-            else -> raw.trim().lowercase(Locale.ROOT).ifEmpty { "cafes" }
-        }
     }
 
     private fun obtenerTituloCategoria(categoriaFirestore: String): String {

@@ -131,6 +131,7 @@
       app:layout_constraintTop_toBottomOf="@id/txtCategoriasTitulo">
 
       <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCategoriaCafes"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -144,6 +145,7 @@
         app:backgroundTint="#4A2C2A" />
 
       <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCategoriaSnacks"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -158,6 +160,7 @@
         app:backgroundTint="#FFFFFF" />
 
       <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCategoriaPostres"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
