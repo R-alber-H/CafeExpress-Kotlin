@@ -59,6 +59,10 @@
       android:name=".ui.CatalogoActivity"
       android:exported="false"
       android:windowSoftInputMode="adjustResize" />
+    <activity
+      android:name=".CarritoActivity"
+      android:exported="false"
+      android:windowSoftInputMode="adjustResize" />
   </application>
 
 </manifest>

@@ -14,7 +14,7 @@ object AlmacenCarrito {
     private val _direccionEntrega = MutableLiveData("")
     val direccionEntrega: LiveData<String> = _direccionEntrega
 
-    fun agregarProducto(id: String, nombre: String, precio: Double): Boolean {
+    fun agregarProducto(id: String, nombre: String, precio: Double, imagen: String = ""): Boolean {
         val listaActual = _productos.value.orEmpty().toMutableList()
         val yaExiste = listaActual.any { it.id == id }
 
@@ -27,6 +27,7 @@ object AlmacenCarrito {
                 id = id,
                 nombre = nombre,
                 precio = precio,
+                imagen = imagen,
                 cantidad = 1
             )
         )
