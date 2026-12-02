@@ -15,6 +15,7 @@ import com.example.cafeexpress.adapter.CatalogoProductoAdapter
 import com.example.cafeexpress.model.ProductoCatalogo
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Locale
+import com.example.cafeexpress.model.AlmacenCarrito
 
 class CatalogoActivity : AppCompatActivity() {
 
@@ -48,12 +49,19 @@ class CatalogoActivity : AppCompatActivity() {
         // 5. Lista y Adapter (pasando la lista requerida al constructor)
         val listaProductos = mutableListOf<ProductoCatalogo>()
         val adapter = CatalogoProductoAdapter(listaProductos) { producto ->
-            val precioFormateado = String.format(Locale.US, "%.2f", producto.precio)
-            Toast.makeText(
-                this,
-                "Agregaste ${producto.nombre} (S/ $precioFormateado)",
-                Toast.LENGTH_SHORT
-            ).show()
+            val agregado = AlmacenCarrito.agregarProducto(
+                id = producto.id,
+                nombre = producto.nombre,
+                precio = producto.precio
+            )
+
+            val mensaje = if (agregado) {
+                "Producto agregado"
+            } else {
+                "Este producto ya está en tu carrito"
+            }
+
+            Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
         }
 
         rvProductosCatalogo.layoutManager = LinearLayoutManager(this)
