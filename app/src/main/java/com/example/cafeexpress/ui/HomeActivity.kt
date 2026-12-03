@@ -29,11 +29,14 @@ class HomeActivity : AppCompatActivity() {
         val userRol = sharedPreferences.getString("user_rol", "cliente") ?: "cliente"
         val mostrarCarrito = userIsLogged && userRol == "cliente"
 
+        val btnIniciarSesion = findViewById<Button>(R.id.btnIniciarSesion)
+        val btnPerfil = findViewById<ImageView>(R.id.btnPerfil)
+        val btnCarrito = findViewById<ImageView>(R.id.btnCarritoHome)
+
         val btnCategoriaCafes = findViewById<MaterialButton>(R.id.btnCategoriaCafes)
         val btnCategoriaSnacks = findViewById<MaterialButton>(R.id.btnCategoriaSnacks)
         val btnCategoriaPostres = findViewById<MaterialButton>(R.id.btnCategoriaPostres)
 
-        val btnCarritoHome = findViewById<ImageView>(R.id.btnCarritoHome)
         val tvContadorCarrito = findViewById<TextView>(R.id.tvContadorCarrito)
 
 
@@ -63,6 +66,21 @@ class HomeActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        btnPerfil.setOnClickListener {
+            val intent = Intent(this, PerfilActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnIniciarSesion.setOnClickListener {
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnCarrito.setOnClickListener {
+            val intent = Intent(this, CarritoActivity::class.java)
+            startActivity((intent))
+        }
+
         AlmacenCarrito.productos.observe(this) { productos ->
             val cantidad = productos.size
             if (mostrarCarrito && cantidad > 0) {
@@ -88,18 +106,7 @@ class HomeActivity : AppCompatActivity() {
         val fuenteDeDatos = DatosProductos()
         val listaDeProductos = fuenteDeDatos.obtenerProductosPopulares()
 
-        val btnIniciarSesion = findViewById<Button>(R.id.btnIniciarSesion)
-        val btnPerfil = findViewById<ImageView>(R.id.btnPerfil)
 
-        btnPerfil.setOnClickListener {
-            val intent = Intent(this, PerfilActivity::class.java)
-            startActivity(intent)
-        }
-
-        btnIniciarSesion.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-        }
 
         // 3. Asignamos el adaptador
         recycler.adapter = ProductoAdapter(listaDeProductos)

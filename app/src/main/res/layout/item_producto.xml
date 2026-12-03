@@ -56,6 +56,7 @@
       android:insetBottom="0dp"
       android:text="Comprar"
       android:textSize="12sp"
+      android:textColor="#FFFFFF"
       app:backgroundTint="#4A2C2A"
       app:cornerRadius="8dp" />
 

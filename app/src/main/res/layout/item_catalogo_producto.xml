@@ -92,6 +92,7 @@
           android:paddingHorizontal="14dp"
           android:text="Pedir Ahora"
           android:textSize="12sp"
+          android:textColor="#FFFFFF"
           app:backgroundTint="#4A2C2A"
           app:cornerRadius="8dp" />
 

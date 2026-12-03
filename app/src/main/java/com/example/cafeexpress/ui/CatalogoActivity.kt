@@ -52,7 +52,8 @@ class CatalogoActivity : AppCompatActivity() {
             val agregado = AlmacenCarrito.agregarProducto(
                 id = producto.id,
                 nombre = producto.nombre,
-                precio = producto.precio
+                precio = producto.precio,
+                imagen = producto.imagen
             )
 
             val mensaje = if (agregado) {
