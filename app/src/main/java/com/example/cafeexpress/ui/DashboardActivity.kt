@@ -63,6 +63,11 @@ class DashboardActivity : AppCompatActivity() {
                         .replace(R.id.fragmentContainer, SalarioFragment())
                         .commit()
                 }
+                R.id.nav_pedidos -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, PedidosFragment())
+                        .commit()
+                }
                 R.id.nav_logout -> {
                     val sharedPreferences = getSharedPreferences("CredencialesApp", MODE_PRIVATE)
                     val editor = sharedPreferences.edit()
