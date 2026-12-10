@@ -6,7 +6,7 @@
   android:id="@+id/mainCatalogo"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="#FAF4EF"
+  android:background="#F8F9FA"
   android:paddingTop="24dp"
   tools:context=".ui.CatalogoActivity">
 

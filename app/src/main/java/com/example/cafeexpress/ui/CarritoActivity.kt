@@ -1,5 +1,6 @@
 package com.example.cafeexpress.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -17,26 +18,17 @@ import com.example.cafeexpress.model.ProductoCarrito
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Locale
 
 class CarritoActivity : AppCompatActivity() {
 
-    private lateinit var db: FirebaseFirestore
-    private lateinit var auth: FirebaseAuth
     private lateinit var adapter: CarritoProductoAdapter
-
     private var productosActuales: List<ProductoCarrito> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_carrito)
-
-        db = FirebaseFirestore.getInstance()
-        auth = FirebaseAuth.getInstance()
 
         val btnRegresarCarrito = findViewById<ImageView>(R.id.btnRegresarCarrito)
         val tvCarritoVacio = findViewById<TextView>(R.id.tvCarritoVacio)
@@ -58,7 +50,6 @@ class CarritoActivity : AppCompatActivity() {
         rvProductosCarrito.layoutManager = LinearLayoutManager(this)
         rvProductosCarrito.adapter = adapter
 
-        // Alternar campo de dirección según opción elegida
         rgTipoEntrega.setOnCheckedChangeListener { _, checkedId ->
             if (checkedId == R.id.rbIngresarDireccion) {
                 AlmacenCarrito.cambiarTipoEntrega("direccion")
@@ -70,7 +61,6 @@ class CarritoActivity : AppCompatActivity() {
             }
         }
 
-        // Observar productos del carrito y actualizar lista, cantidad y total
         AlmacenCarrito.productos.observe(this) { lista ->
             productosActuales = lista
             adapter.actualizarLista(lista)
@@ -107,57 +97,20 @@ class CarritoActivity : AppCompatActivity() {
             }
 
             tilDireccionEntrega.error = null
-            AlmacenCarrito.guardarDireccion(direccionIngresada)
+            val tipoEntrega = if (esDireccion) "direccion" else "recojo"
+            val direccionEntrega = if (esDireccion) direccionIngresada else ""
+            val cantidadProductos = productosActuales.size
+            val total = productosActuales.sumOf { it.precio }
 
-            guardarPedidoEnFirestore(
-                productos = productosActuales,
-                tipoEntrega = if (esDireccion) "direccion" else "recojo",
-                direccionEntrega = if (esDireccion) direccionIngresada else "",
-                edtDireccionEntrega = edtDireccionEntrega,
-                btnConfirmarPedido = btnConfirmarPedido
-            )
+            AlmacenCarrito.guardarDireccion(direccionEntrega)
+
+            val intent = Intent(this, PagoActivity::class.java).apply {
+                putExtra(PagoActivity.EXTRA_CANTIDAD_PRODUCTOS, cantidadProductos)
+                putExtra(PagoActivity.EXTRA_TOTAL_PEDIDO, total)
+                putExtra(PagoActivity.EXTRA_TIPO_ENTREGA, tipoEntrega)
+                putExtra(PagoActivity.EXTRA_DIRECCION_ENTREGA, direccionEntrega)
+            }
+            startActivity(intent)
         }
-    }
-
-    private fun guardarPedidoEnFirestore(
-        productos: List<ProductoCarrito>,
-        tipoEntrega: String,
-        direccionEntrega: String,
-        edtDireccionEntrega: TextInputEditText,
-        btnConfirmarPedido: MaterialButton
-    ) {
-        btnConfirmarPedido.isEnabled = false
-
-        val nuevoDocRef = db.collection("pedidos").document()
-        val cantidadProductos = productos.size
-        val total = productos.sumOf { it.precio }
-        val userId = auth.currentUser?.uid ?: ""
-
-        val pedidoData = hashMapOf(
-            "id" to nuevoDocRef.id,
-            "cantidadProductos" to cantidadProductos,
-            "total" to total,
-            "estado" to "recibido",
-            "tipoEntrega" to tipoEntrega,
-            "direccionEntrega" to direccionEntrega,
-            "uidCliente" to userId,
-            "fechaCreacion" to FieldValue.serverTimestamp()
-        )
-
-        nuevoDocRef.set(pedidoData)
-            .addOnSuccessListener {
-                AlmacenCarrito.vaciarCarrito()
-                edtDireccionEntrega.setText("")
-                Toast.makeText(this, "¡Pedido confirmado y enviado!", Toast.LENGTH_LONG).show()
-                finish()
-            }
-            .addOnFailureListener { e ->
-                btnConfirmarPedido.isEnabled = true
-                Toast.makeText(
-                    this,
-                    "No se pudo guardar el pedido: ${e.localizedMessage}",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
     }
 }
