@@ -16,6 +16,7 @@ import com.example.cafeexpress.adapter.CarritoProductoAdapter
 import com.example.cafeexpress.model.AlmacenCarrito
 import com.example.cafeexpress.model.ProductoCarrito
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import java.util.Locale
@@ -39,6 +40,7 @@ class CarritoActivity : AppCompatActivity() {
         val tvCantidadProductosCarrito = findViewById<TextView>(R.id.tvCantidadProductosCarrito)
         val tvTotalCarrito = findViewById<TextView>(R.id.tvTotalCarrito)
         val btnConfirmarPedido = findViewById<MaterialButton>(R.id.btnConfirmarPedido)
+        val cardResumenCarrito = findViewById<MaterialCardView>(R.id.cardResumenCarrito)
 
         btnRegresarCarrito.setOnClickListener {
             finish()
@@ -74,10 +76,11 @@ class CarritoActivity : AppCompatActivity() {
             if (lista.isEmpty()) {
                 tvCarritoVacio.visibility = View.VISIBLE
                 rvProductosCarrito.visibility = View.GONE
-                btnConfirmarPedido.isEnabled = false
+                cardResumenCarrito.visibility = View.GONE
             } else {
                 tvCarritoVacio.visibility = View.GONE
                 rvProductosCarrito.visibility = View.VISIBLE
+                cardResumenCarrito.visibility = View.VISIBLE
                 btnConfirmarPedido.isEnabled = true
             }
         }
