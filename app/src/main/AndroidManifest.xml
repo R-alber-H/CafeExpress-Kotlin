@@ -67,6 +67,10 @@
       android:name=".ui.PagoActivity"
       android:exported="false"
       android:windowSoftInputMode="adjustResize" />
+    <activity
+      android:name=".ui.MisPedidosActivity"
+      android:exported="false"
+      android:windowSoftInputMode="adjustResize" />
   </application>
 
 </manifest>

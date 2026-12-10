@@ -107,7 +107,6 @@ class PagoActivity : AppCompatActivity() {
             "estado" to "recibido",
             "tipoEntrega" to tipoEntrega,
             "direccionEntrega" to direccionEntrega,
-            "metodoPago" to metodoPago,
             "uidCliente" to userId,
             "fechaCreacion" to FieldValue.serverTimestamp()
         )

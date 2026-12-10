@@ -6,6 +6,7 @@ import android.media.Image
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -22,11 +23,16 @@ class PerfilActivity : AppCompatActivity() {
         val btnRegresar = findViewById<ImageView>(R.id.btnRegresar)
         val txtEmail = findViewById<TextView>(R.id.txtemail)
         val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
+        val itemMisPedidos = findViewById<LinearLayout>(R.id.itemMisPedidos)
 
         btnRegresar.setOnClickListener {
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
             finish()
+        }
+
+        itemMisPedidos.setOnClickListener {
+            startActivity(Intent(this, MisPedidosActivity::class.java))
         }
 
         val sharedPreferences = getSharedPreferences("CredencialesApp", Context.MODE_PRIVATE)
