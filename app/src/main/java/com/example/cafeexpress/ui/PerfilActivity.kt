@@ -42,6 +42,7 @@ class PerfilActivity : AppCompatActivity() {
         txtEmail.text = correoUsuario
 
         btnCerrarSesion.setOnClickListener {
+            com.google.firebase.auth.FirebaseAuth.getInstance().signOut()
             val sharedPreferences = getSharedPreferences("CredencialesApp", Context.MODE_PRIVATE)
             val editor = sharedPreferences.edit()
             editor.clear()
