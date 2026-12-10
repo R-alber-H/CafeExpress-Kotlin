@@ -16,8 +16,18 @@ import com.example.cafeexpress.adapter.ProductoAdapter
 import com.example.cafeexpress.model.AlmacenCarrito
 import com.example.cafeexpress.model.DatosProductos
 import com.google.android.material.button.MaterialButton
+import org.json.JSONObject
+import java.io.BufferedReader
+import java.io.InputStreamReader
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.Locale
+import kotlin.math.roundToInt
 
 class HomeActivity : AppCompatActivity() {
+
+    private var categoriaBannerClima: String = "cafes"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -36,12 +46,19 @@ class HomeActivity : AppCompatActivity() {
         val btnCategoriaCafes = findViewById<MaterialButton>(R.id.btnCategoriaCafes)
         val btnCategoriaSnacks = findViewById<MaterialButton>(R.id.btnCategoriaSnacks)
         val btnCategoriaPostres = findViewById<MaterialButton>(R.id.btnCategoriaPostres)
+        val btnBannerOrder1 = findViewById<MaterialButton>(R.id.btnBannerOrder1)
 
         val tvContadorCarrito = findViewById<TextView>(R.id.tvContadorCarrito)
 
-
         configurarRecyclerViewProductos()
         is_logged(userIsLogged, mostrarCarrito)
+        cargarClimaBanner()
+
+        btnBannerOrder1.setOnClickListener {
+            val intent = Intent(this, CatalogoActivity::class.java)
+            intent.putExtra(CatalogoActivity.EXTRA_CATEGORIA, categoriaBannerClima)
+            startActivity(intent)
+        }
 
         logonav.setOnClickListener {
             val intent = Intent(this, UbicacionActivity::class.java)
@@ -78,7 +95,7 @@ class HomeActivity : AppCompatActivity() {
 
         btnCarrito.setOnClickListener {
             val intent = Intent(this, CarritoActivity::class.java)
-            startActivity((intent))
+            startActivity(intent)
         }
 
         AlmacenCarrito.productos.observe(this) { productos ->
@@ -90,6 +107,55 @@ class HomeActivity : AppCompatActivity() {
                 tvContadorCarrito.visibility = View.GONE
             }
         }
+    }
+
+    private fun cargarClimaBanner() {
+        val txtBannerHorario1 = findViewById<TextView>(R.id.txtBannerHorario1)
+        val txtBannerTitulo1 = findViewById<TextView>(R.id.txtBannerTitulo1)
+
+        Thread {
+            var connection: HttpURLConnection? = null
+            try {
+                val url = URL("https://api.open-meteo.com/v1/forecast?latitude=-12.0464&longitude=-77.0428&current=temperature_2m")
+                connection = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                }
+
+                if (connection.responseCode == HttpURLConnection.HTTP_OK) {
+                    val reader = BufferedReader(InputStreamReader(connection.inputStream))
+                    val response = reader.use { it.readText() }
+                    val json = JSONObject(response)
+                    val temp = json.getJSONObject("current").getDouble("temperature_2m")
+                    val tempRedondeada = temp.roundToInt()
+
+                    val mensajeCafe = if (temp < 21.0) {
+                        "El clima perfecto para\nuna taza de café"
+                    } else {
+                        "Buen clima para\nun café o snack"
+                    }
+                    categoriaBannerClima = if (temp < 21.0) "cafes" else "snacks"
+
+                    runOnUiThread {
+                        txtBannerHorario1.text = String.format(Locale.US, "Lima · %d°C ahora", tempRedondeada)
+                        txtBannerTitulo1.text = mensajeCafe
+                    }
+                } else {
+                    runOnUiThread {
+                        txtBannerHorario1.text = "Clima en Lima"
+                        txtBannerTitulo1.text = "El clima perfecto para\nuna taza de café"
+                    }
+                }
+            } catch (_: Exception) {
+                runOnUiThread {
+                    txtBannerHorario1.text = "Clima en Lima"
+                    txtBannerTitulo1.text = "El clima perfecto para\nuna taza de café"
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
     }
 
     private fun configurarRecyclerViewProductos() {
@@ -105,8 +171,6 @@ class HomeActivity : AppCompatActivity() {
         // Obtenemos los productos
         val fuenteDeDatos = DatosProductos()
         val listaDeProductos = fuenteDeDatos.obtenerProductosPopulares()
-
-
 
         // 3. Asignamos el adaptador
         recycler.adapter = ProductoAdapter(listaDeProductos)

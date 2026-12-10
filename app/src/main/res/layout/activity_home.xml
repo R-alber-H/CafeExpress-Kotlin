@@ -170,7 +170,7 @@
         app:cornerRadius="10dp"
         app:iconGravity="textStart"
         app:iconTint="#FFFFFF"
-        app:backgroundTint="#4A2C2A" />
+        app:backgroundTint="#5C2D1A" />
 
       <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCategoriaSnacks"
@@ -185,7 +185,7 @@
         app:cornerRadius="10dp"
         app:iconGravity="textStart"
         app:iconTint="#FFFFFF"
-        app:backgroundTint="#4A2C2A" />
+        app:backgroundTint="#5C2D1A" />
 
       <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCategoriaPostres"
@@ -200,7 +200,7 @@
         app:icon="@drawable/ic_coffee"
         app:cornerRadius="10dp"
         app:iconGravity="textStart"
-        app:backgroundTint="#4A2C2A" />
+        app:backgroundTint="#5C2D1A" />
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
@@ -310,7 +310,8 @@
       android:layout_height="wrap_content"
       android:layout_marginHorizontal="16dp"
       android:layout_marginTop="20dp"
-      app:cardBackgroundColor="#F3E3D6"
+      android:layout_marginBottom="20dp"
+      app:cardBackgroundColor="#FFFFFF"
       app:cardCornerRadius="16dp"
       app:cardElevation="4dp"
       app:strokeWidth="0dp"
@@ -327,7 +328,7 @@
           android:id="@+id/txtBannerHorario1"
           android:layout_width="0dp"
           android:layout_height="wrap_content"
-          android:text="¡Promoción del mes!"
+          android:text="Clima en Lima"
           android:textColor="#C34A08"
           android:textSize="12sp"
           app:layout_constraintEnd_toStartOf="@id/imgBannerCafe1"
@@ -339,7 +340,7 @@
           android:layout_width="0dp"
           android:layout_height="wrap_content"
           android:layout_marginTop="6dp"
-          android:text="¡50% de descuento\nen todos los sandwich!"
+          android:text="Consultando clima...\n¡Ideal para tu café!"
           android:textColor="#141313"
           android:textSize="18sp"
           android:textStyle="bold"
@@ -365,10 +366,10 @@
 
         <ImageView
           android:id="@+id/imgBannerCafe1"
-          android:layout_width="110dp"
-          android:layout_height="110dp"
+          android:layout_width="180dp"
+          android:layout_height="150dp"
           android:scaleType="centerCrop"
-          android:src="@drawable/sandwich1"
+          android:src="@drawable/clima"
           app:layout_constraintBottom_toBottomOf="parent"
           app:layout_constraintEnd_toEndOf="parent"
           app:layout_constraintTop_toTopOf="parent" />
@@ -376,6 +377,13 @@
       </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <Space
+      android:id="@+id/espacioInferior"
+      android:layout_width="0dp"
+      android:layout_height="20dp"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/cardBanner2" />
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
