@@ -175,7 +175,6 @@
         android:orientation="vertical"
         android:paddingVertical="8dp">
 
-        <!-- Opción 1: Apariencia -->
         <LinearLayout
           android:layout_width="match_parent"
           android:layout_height="52dp"
@@ -201,7 +200,6 @@
             app:tint="#999999" />
         </LinearLayout>
 
-        <!-- Opción 2: Seguridad -->
         <LinearLayout
           android:layout_width="match_parent"
           android:layout_height="52dp"
@@ -222,6 +220,35 @@
           <ImageView
             android:layout_width="16dp"
             android:layout_height="16dp"
+            android:rotation="180"
+            android:src="@drawable/ic_previus"
+            app:tint="#999999" />
+        </LinearLayout>
+
+        <LinearLayout
+          android:id="@+id/itemMisPedidos"
+          android:layout_width="match_parent"
+          android:layout_height="52dp"
+          android:background="?attr/selectableItemBackground"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingHorizontal="20dp">
+
+          <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="Mis pedidos"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+
+          <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:contentDescription="Ir a mis pedidos"
             android:rotation="180"
             android:src="@drawable/ic_previus"
             app:tint="#999999" />

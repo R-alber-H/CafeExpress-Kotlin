@@ -21,6 +21,11 @@
       android:id="@+id/nav_salario"
       android:icon="@drawable/ic_salario"
       android:title="Salarios" />
+
+    <item
+      android:id="@+id/nav_pedidos"
+      android:icon="@drawable/ic_bag"
+      android:title="Pedidos" />
   </group>
 
   <item android:title="">
