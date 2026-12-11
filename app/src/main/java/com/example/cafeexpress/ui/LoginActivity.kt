@@ -68,7 +68,6 @@ class LoginActivity : AppCompatActivity() {
                                     val rol = document.getString("rol") ?: "cliente"
                                     val correo = document.getString("email") ?: emailIngresado
 
-                                    // 3. Guardar sesión localmente en SharedPreferences
                                     val sharedPreferences = getSharedPreferences("CredencialesApp", Context.MODE_PRIVATE)
                                     val editor = sharedPreferences.edit()
                                     editor.putString("user_email", correo)

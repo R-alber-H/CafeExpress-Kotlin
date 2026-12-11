@@ -76,6 +76,9 @@ class RegistroActivity : AppCompatActivity() {
                             .addOnSuccessListener {
                                 val sharedPreferences = getSharedPreferences("CredencialesApp", MODE_PRIVATE)
                                 val editor = sharedPreferences.edit()
+                                editor.putString("user_email", email)
+                                editor.putString("user_rol", "cliente")
+                                editor.putString("user_nombre", nombre)
                                 editor.putBoolean("is_logged", true)
                                 editor.apply()
 
