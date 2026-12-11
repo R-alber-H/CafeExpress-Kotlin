@@ -22,6 +22,7 @@ class PerfilActivity : AppCompatActivity() {
 
         val btnRegresar = findViewById<ImageView>(R.id.btnRegresar)
         val txtEmail = findViewById<TextView>(R.id.txtemail)
+        val txtNombre = findViewById<TextView>(R.id.txtNombre)
         val btnCerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
         val itemMisPedidos = findViewById<LinearLayout>(R.id.itemMisPedidos)
 
@@ -38,8 +39,10 @@ class PerfilActivity : AppCompatActivity() {
         val sharedPreferences = getSharedPreferences("CredencialesApp", Context.MODE_PRIVATE)
 
         val correoUsuario = sharedPreferences.getString("user_email", "Correo no disponible")
+        val nombreUsuario = sharedPreferences.getString("user_nombre", "")
 
         txtEmail.text = correoUsuario
+        txtNombre.text = nombreUsuario
 
         btnCerrarSesion.setOnClickListener {
             com.google.firebase.auth.FirebaseAuth.getInstance().signOut()
